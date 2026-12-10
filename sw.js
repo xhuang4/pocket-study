@@ -1,5 +1,5 @@
 const prefix = 'pocket-study:' + self.registration.scope + ':';
-const name = prefix + 'e9b580571f4cc0de';
+const name = prefix + 'd5275041fb8db262';
 const page = new URL('index.html', self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const response = await fetch(page, { cache: 'reload' });
