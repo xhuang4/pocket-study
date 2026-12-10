@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ea"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pocket Study Club</title><style>*{box-sizing:border-box}html{color:#23382e;background:#f7f4ea;font:17px/1.48 "Avenir Next","Trebuchet MS",Arial,sans-serif}body{margin:0}.wrap{max-width:1080px;margin:auto;padding:0 5%}header,footer,.bar,.actions,.meta,.pills{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;padding:20px 0;border-bottom:2px solid #334b40}header a{color:inherit;text-decoration:none;font: bold 21px Georgia,serif}.brandmark{display:inline-block;padding:0 7px;border:2px solid;border-radius:5px;margin-right:5px}button,select,input,textarea{font:inherit;color:inherit}button,select,input,textarea{background:#fffdf6;border:1.5px solid #657567;border-radius:7px;padding:8px 13px}button,select{min-height:46px}button{cursor:pointer;font-weight:bold}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #426953;outline-offset:2px}button:active{background:#dce7d8}.primary,.chosen{background:#284c38;color:white;border-color:#284c38}button:disabled{opacity:.55;cursor:default}input,textarea{max-width:100%;min-height:46px}textarea{width:100%;display:block;line-height:1.65}h1,h2,h3,p{margin:0 0 .55em}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(2.45rem,6.3vw,4.7rem)}h2{font-size:2rem}h3{font-size:1.5rem}.intro{margin:32px 0 22px}.intro p,.lead{font-size:1.1rem}.meta,.eyebrow,.tag{font-size:.78rem;letter-spacing:.07em;font-weight:bold;text-transform:uppercase}.bar{justify-content:space-between;margin:16px 0;align-items:end}.bar label,.small,footer{font-size:.88rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel,.entry{border:1.5px solid #778579;background:#fffdf7;border-radius:12px;overflow:hidden}.card{display:flex;flex-direction:column}.cardmain{padding:18px;display:flex;flex:1;flex-direction:column;align-items:flex-start}.cardmain p{margin-bottom:18px}.cardmain button{margin-top:auto;width:100%}.tag{margin-bottom:8px}.art{height:132px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #778579;overflow:hidden}.garden{background:#e1e7cf;color:#375b3e}.pool{background:#dce6ed;color:#2c526b}.press{background:#f4dfb4;color:#805722}.art svg{height:110px;width:210px}.panel,.entry{padding:clamp(15px,3vw,27px);margin:14px 0}.play{max-width:800px;margin:auto}.actions{margin:14px 0 2px}.hint,.feedback,.box{padding:11px 14px;margin:12px 0;background:#edf0df;border-left:4px solid #527155}.feedback{background:#f4e9d0;border-color:#8c6d39}.prompt{margin:14px 0}.tiles{display:flex;flex-wrap:wrap;gap:6px}.tiles button{min-width:46px}.bed{margin:12px 0;line-height:1}.row{display:flex;gap:5px;margin:4px 0;background:#eae7d5;width:max-content;max-width:100%;padding:4px 8px;border-radius:5px}.seed{display:inline-block;width:clamp(9px,3.1vw,20px);height:clamp(9px,3.1vw,20px);border:1.5px solid #40523c;background:#729162;border-radius:70% 20% 65% 30%}.seed.empty{background:white;border-style:dashed}.field{display:block;margin:10px 0}.field input,.field select{margin-left:6px}.word{letter-spacing:.12em;font-size:1.5rem;margin:14px 0;font-weight:bold;min-height:40px}.ruled{background:repeating-linear-gradient(#fffdf7,#fffdf7 29px,#929e96 30px);line-height:30px}.times{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}.times th,.times td{padding:6px 3px;border-bottom:1px solid #bec8bf}.times th:first-child{text-align:left}.lane{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}.lane select{width:56%}.ink{display:block;width:100%;height:150px;background:#fffcf2;border:1.5px solid #606d66;border-radius:5px;touch-action:none}.entry p{overflow-wrap:anywhere;white-space:pre-wrap}.muted,footer{color:#4f6055}footer{justify-content:space-between;border-top:1px solid #9ba69a;padding:18px 0;margin:30px 0 10px}.profile{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.profile label{font-weight:bold}.output{white-space:pre-wrap}.progress{color:#405448}.review-detail{margin:8px 0;border-top:1px solid #c9cec5;padding:7px 0}details summary{cursor:pointer;font-weight:bold;padding:8px 0}main:focus{outline:none}
+@media(max-width:740px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:105px 1fr}.art{height:100%;border-bottom:0;border-right:1px solid #778579}.art svg{width:100%;height:auto}.cardmain{padding:13px}.cardmain p{margin-bottom:10px}.intro{margin:22px 0 15px}.bar{align-items:center}.wrap{padding:0 4%}}
+@media(max-width:400px){header a{font-size:16px}.card{grid-template-columns:72px 1fr}.times{font-size:14px}.cardmain h2{font-size:1.65rem}}
+</style></head>
+<body><div class="wrap"><header><a href="#home" id="brand"><span class="brandmark" aria-hidden="true">▤</span> Pocket Study Club</a><button id="journal">Study journal</button></header>
+<main id="app"></main><footer><span id="offline" role="status">All games run on this page.</span><span id="store-note">Progress stays on this device.</span></footer></div>
+<noscript>Open this page in a browser with JavaScript enabled to play.</noscript>
+<script>'use strict';
+var games = Object.create(null), app = document.getElementById('app');
+var memory = Object.create(null), volatileStore = false, prefix = 'pocket-study.v1.';
+function save(key, value) {
+  memory[key] = value;
+  try { localStorage.setItem(prefix + key, JSON.stringify(value)); }
+  catch (e) { storageIssue(); }
+}
+function load(key, fallback) {
+  if (!volatileStore) try {
+    var raw = localStorage.getItem(prefix + key);
+    if (raw !== null) { memory[key] = JSON.parse(raw); return memory[key]; }
+  } catch (e) { storageIssue(); }
+  return Object.prototype.hasOwnProperty.call(memory,key) ? memory[key] : fallback;
+}
+function storageIssue() {
+  volatileStore = true;
+  document.getElementById('store-note').textContent = 'Device storage unavailable. Keep this page open for this session.';
+}
+function esc(x) {
+  return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+}
+function button(label, action, value, cls) {
+  return '<button type="button" class="'+(cls||'')+'" data-do="'+action+'" data-value="'+esc(value==null?'':value)+'">'+esc(label)+'</button>';
+}
+function options(values,selected) {
+  return values.map(function(v){return '<option value="'+esc(v)+'"'+(String(v)===String(selected)?' selected':'')+'>'+esc(v)+'</option>';}).join('');
+}
+function pick(list){return list[Math.floor(Math.random()*list.length)];}
+function shuffled(list) {
+  var copy=list.slice();
+  for(var i=copy.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=copy[i];copy[i]=copy[j];copy[j]=t;}
+  return copy;
+}
+function register(game) {if(games[game.id]) throw Error('Duplicate game'); games[game.id]=game;}
+var profiles=load('profiles',[{id:'guest',name:'Guest'}]);
+var player=load('player','guest'), game=null, session=null;
+function playerName(){return (profiles.filter(function(p){return p.id===player;})[0]||profiles[0]).name;}
+function slot(){return player+'.'+game.id;}
+function persist(){save(slot(),session);}
+function oneItem(){return {tries:0,hint:false,first:null,feedback:'',solved:false};}
+function score(item,correct,answer) {
+  if(item.solved) return;
+  if(!item.tries) item.first={answer:String(answer),correct:correct,hint:item.hint};
+  item.tries++;item.solved=correct;
+}
+function historyRows(){return load(player+'.history',[]);}
+function finish(details){
+  var rows=historyRows();
+  if(!rows.some(function(r){return r.id===session.id;})){
+    rows.unshift({id:session.id,game:game.id,mode:session.mode,when:Date.now(),details:details});
+    save(player+'.history',rows.slice(0,80));
+  }
+  session.done=true;persist();draw();
+}
+function note(item){return (item.hint?'<p class="hint">'+esc(game.hint(session))+'</p>':'')+(item.feedback?'<p role="status" class="feedback">'+esc(item.feedback)+'</p>':'');}
+function record(label,item,extra){
+  return Object.assign({label:label,first:item.first,tries:item.tries,hint:item.hint},extra||{});
+}
+function svgArt(id) {
+  var inner='';
+  if(id==='garden') {
+    for(var y=0;y<3;y++)for(var x=0;x<5;x++){var a=32+x*32,b=24+y*27;
+      inner+='<g transform="translate('+a+' '+b+')"><path d="M0 10V-1M0 5Q-14 4 -12 -5Q-4 -5 0 2M0 1Q2 -10 12 -10Q12 0 0 3" fill="#a6b780"/><path d="M-9 11h18"/></g>';}
+  } else if(id==='pool'){
+    inner='<g transform="rotate(-12 100 55)"><rect x="15" y="11" width="174" height="87" rx="8" fill="#eaf0ec"/>';
+    for(var i=1;i<=4;i++){var cy=8+i*17;inner+='<path d="M26 '+cy+'h150" stroke-dasharray="6 4"/><path d="M40 '+(cy+7)+'h18m-1 -4v8 M150 '+(cy+7)+'h16m-16 -4v8"/>';}inner+='</g>';
+  }else {
+    inner='<g transform="rotate(-7 100 54)"><rect x="34" y="11" width="120" height="88" rx="3" fill="#fff9e9"/><path d="M50 32h84M50 48h71M50 64h42M50 81h60" opacity=".6"/><g transform="rotate(39 144 54)"><path d="M137 4h14v71l-7 16-7-16Z" fill="#c99650"/><path d="M137 15h14M137 73h14M144 17v53M141 85h6"/></g></g>';
+  }
+  return '<div class="art '+id+'" aria-hidden="true"><svg viewBox="0 0 205 110" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg></div>';
+}
+
+// Fixed writing coordinates keep the original aspect ratio on every screen.
+function inkPicture(strokes) {
+  return '<svg viewBox="0 0 600 200" role="img" aria-label="Saved handwritten sentence" style="width:100%;border:1px solid #adb7ab">'+strokes.map(function(line){
+    return '<polyline fill="none" stroke="#263a2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+line.map(function(p){return Number(p[0])+','+Number(p[1]);}).join(' ')+'"/>';
+  }).join('')+'</svg>';
+}
+function mountInk(canvas,strokes,saveStroke){
+  canvas.width=900;canvas.height=300;canvas.style.height='auto';
+  var ctx=canvas.getContext('2d'),line=null,active=null;
+  ctx.scale(1.5,1.5);ctx.lineWidth=3;ctx.strokeStyle='#263a2b';ctx.lineCap='round';ctx.lineJoin='round';
+  function segment(a,b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+  strokes.forEach(function(s){for(var i=1;i<s.length;i++)segment(s[i-1],s[i]);});
+  function point(e){var r=canvas.getBoundingClientRect();return [Math.min(600,Math.max(0,Math.round((e.clientX-r.left)*600/r.width))),Math.min(200,Math.max(0,Math.round((e.clientY-r.top)*200/r.height)))];}
+  function start(e){if(line)return;var p=point(e);line=[p,[p[0]+0.1,p[1]]];segment(line[0],line[1]);}
+  function move(e){if(!line)return;var p=point(e),last=line[line.length-1];if(p[0]===last[0]&&p[1]===last[1])return;segment(last,p);line.push(p);}
+  function end(){if(line){strokes.push(line);line=null;saveStroke();}active=null;}
+  if(window.PointerEvent){
+    canvas.onpointerdown=function(e){if(active!==null||e.button!==0)return;e.preventDefault();active=e.pointerId;canvas.setPointerCapture(e.pointerId);start(e);};
+    canvas.onpointermove=function(e){if(active===e.pointerId)move(e);};
+    canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=function(e){if(e.pointerId===active)end();};
+  }else{
+    canvas.addEventListener('touchstart',function(e){e.preventDefault();start(e.touches[0]);},{passive:false});
+    canvas.addEventListener('touchmove',function(e){e.preventDefault();move(e.touches[0]);},{passive:false});
+    canvas.ontouchend=canvas.ontouchcancel=end;
+    canvas.onmousedown=start;canvas.onmousemove=move;canvas.onmouseup=canvas.onmouseleave=end;
+  }
+}
+
+(function(){
+  function make(mode){
+    var pairs=mode==='Garden basics'?[[2,3],[2,4],[3,4],[3,6],[3,8],[4,6]]:[[4,8],[6,6],[6,8],[7,6],[8,9],[6,9]];
+    var lessons=shuffled(pairs).slice(0,3);
+    var base=mode==='Garden basics'?[3,8]:[6,8];
+    return lessons.concat([base,base]).map(function(pair,i){
+      var r=pair[0],c=pair[1];
+      return Object.assign(oneItem(),{r:r,c:c,count:r*c,step:i===3?'remodel':i===4?'recall':'plant',rows:i===3?0:r,cols:0,
+        checked:null, choices:shuffled([c-1,c,c+1,c+2]), recall:''});
+    });
+  }
+  function grid(rows,cols,total){
+    var html='<div class="bed" aria-hidden="true">',n=0;
+    for(var i=0;i<rows;i++){
+      html+='<div class="row">';
+      for(var j=0;j<cols;j++)html+='<span class="seed'+(++n>total?' empty':'')+'"></span>';
+      html+='</div>';
+    }return html+'</div>';
+  }
+  function hint(s){
+    var q=s.items[s.i];
+    if(q.step==='remodel')return 'Try 4 rows. Count by fours until you reach '+q.count+'.';
+    if(q.step==='recall')return 'Use equal groups again. Add '+q.c+' once for each of the '+q.r+' rows.';
+    return 'Share one seed with every row. Each full trip around the rows adds one seed per row.';
+  }
+  function render(s){
+    var q=s.items[s.i],html='';
+    if(q.step==='recall'){
+      html='<h2>Harvest from memory</h2><p>How many seedlings grow in '+q.r+' rows of '+q.c+'?</p><label class="field">Total seedlings <input id="amt" inputmode="numeric" size="5" maxlength="3" value="'+esc(q.recall)+'"></label>';
+      if(q.hint)html+=grid(q.r,q.c,q.count);
+    }else{
+      var alt=q.step==='remodel';
+      html='<h2>'+(alt?'Redesign the garden':'Plant equal rows')+'</h2><p class="lead">'+(alt?'The old bed held '+q.r+' × '+q.c+' seedlings. Choose a different pair of factors to plant all '+q.count+'. Turning the old bed sideways uses the same pair.':'You have <b>'+q.count+' seedlings</b> and <b>'+q.r+' rows</b>. How many seedlings belong in each row?')+'</p>';
+      if(alt){
+        var vals=['Choose',2,3,4,5,6,7,8,9,10,12];
+        html+='<label class="field">Rows <select id="rows">'+options(vals,q.rows||'Choose')+'</select></label><label class="field">In each row <select id="cols">'+options(vals,q.cols||'Choose')+'</select></label>';
+      }else html+='<div class="tiles">'+q.choices.map(function(n){return button(String(n),'size',n,n===q.cols?'chosen':'');}).join('')+'</div>';
+      if(q.checked)html+=grid(q.checked[0],q.checked[1],q.count);
+    }
+    return html+note(q)+'<div class="actions">'+(q.solved?button(s.i===4?'Finish harvest':'Next bed','next','','primary'):button(q.step==='recall'?'Check total':'Plant the bed','check','','primary')+button('Hint','hint'))+'</div>';
+  }
+  function act(s,a,v){
+    var q=s.items[s.i];
+    if(a==='next'&&q.solved){
+      if(s.i===4){finish(s.items.map(function(it){return record(it.step==='recall'?'Recall '+it.r+' × '+it.c:it.step==='remodel'?'New factor pair for '+it.count:it.count+' in '+it.r+' rows',it);}));return;}
+      s.i++;
+    }else if(!q.solved){
+      if(a==='size'){q.cols=Number(v);q.checked=null;q.feedback='';}
+      if(a==='hint')q.hint=true;
+      if(a==='check'){
+        if(q.step==='recall'){
+          if(!/^\d+$/.test(q.recall.trim())){q.feedback='Enter a whole number first.';}
+          else {var ok=Number(q.recall)===q.count;score(q,ok,q.recall);q.feedback=ok?'Exactly. The garden holds '+q.count+' seedlings.':'Count the equal groups again, or open the hint to see the bed.';}
+        }else if(!q.rows||!q.cols){q.feedback='Choose how to plant the bed first.';}
+        else{
+          var used=q.rows*q.cols,diff=q.count-used,repeat=q.step==='remodel'&&(q.rows===q.r||q.rows===q.c);
+          var right=!diff&&!repeat;q.checked=[q.rows,q.cols];score(q,right,q.rows+' × '+q.cols);
+          q.feedback=diff>0?used+' planted. '+diff+' seedlings are still in the tray.':diff<0?q.count+' planted. '+(-diff)+' spaces are empty.':repeat?'All seeds fit. Try a factor pair with two different numbers from the old pair.':q.rows+' × '+q.cols+' = '+used+'. Every seed has a place.';
+        }
+      }
+    }
+    persist();draw();
+  }
+  register({id:'factor',title:'Factor Tiles',subject:'Math',level:'Grades 2–4',art:'garden',description:'Grow a garden in equal rows. Discover how many shapes one harvest can take.',modes:['Garden basics','Bigger beds'],start:function(m){return {items:make(m),i:0};},
+    progress:function(s){return 'Bed '+(s.i+1)+' of 5';},hint:hint,render:render,act:act,input:function(s,id,value){var q=s.items[s.i];if(id==='amt')q.recall=value;if(id==='rows'||id==='cols'){q[id]=Number(value)||0;q.checked=null;q.feedback='';}persist();}});
+})();
+
+(function(){
+  var strokes=['Back','Breast','Fly','Free'],names=['Alex','Bo','Kit','Sam'];
+  var boards=[
+    [[3315,3650,3330,3010],[3410,3695,3520,3225],[3640,3995,3305,3120],[3590,3920,3420,3045]],
+    [[3435,3840,3485,3105],[3375,3870,3395,3015],[3600,3750,3555,3220],[3560,3950,3465,3000]],
+    [[3510,3715,3440,3095],[3430,3935,3475,3130],[3545,3760,3290,3070],[3405,3965,3510,3205]],
+    [[3405,3670,3325,3005],[3515,3985,3470,3085],[3450,3810,3350,3115],[3365,3855,3515,3055]]];
+  function time(n){return (n/100).toFixed(2);}
+  function total(m,line){return line.reduce(function(sum,r,c){return sum+m[r][c];},0);}
+  function best(m){
+    var shortest=Infinity;
+    for(var a=0;a<4;a++)for(var b=0;b<4;b++)for(var c=0;c<4;c++){
+      if(a===b||b===c||a===c)continue;
+      shortest=Math.min(shortest,total(m,[a,b,c,6-a-b-c]));
+    }return shortest;
+  }
+  function make(mode){
+    return shuffled(boards).slice(0,2).map(function(board){
+      var mat=shuffled(board).map(function(row){return row.slice();});
+      return {mat:mat,target:best(mat)+(mode==='Club meet'?100:0),line:[-1,-1,-1,-1],prediction:'',plan:oneItem(),sum:oneItem()};
+    });
+  }
+  function table(q){
+    return '<table class="times"><caption>50 m splits in seconds</caption><thead><tr><th>Swimmer</th>'+strokes.map(function(st){return '<th scope="col">'+st+'</th>';}).join('')+'</tr></thead><tbody>'+
+      q.mat.map(function(r,i){return '<tr><th scope="row">'+names[i]+'</th>'+r.map(function(n,k){return '<td>'+(q.line[k]===i?'<strong><u>'+time(n)+'</u></strong>':time(n))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+  }
+  function hint(s){
+    var q=s.items[s.i];
+    if(q.plan.solved)return 'Add the first two splits, then the last two. Line up the decimal points and add the two totals.';
+    return 'Look for a swimmer whose replacement would cost the most time. Save that swimmer for that stroke, then compare the other three.';
+  }
+  function render(s){
+    var q=s.items[s.i],phase=q.plan.solved,item=phase?q.sum:q.plan;
+    var html='<h2>'+(phase?'Call the finish':'Choose the lineup')+'</h2><p>'+(phase?'Your lineup meets the target. Add the four marked splits to predict its finish time.':'Build a medley at or under <b>'+time(q.target)+' seconds</b>. Assign each swimmer once, in backstroke, breaststroke, butterfly and freestyle order.')+'</p>'+table(q);
+    if(phase){
+      html+='<p class="box">'+q.line.map(function(r,c){return time(q.mat[r][c]);}).join(' + ')+' seconds</p><label class="field">Predicted seconds <input id="prediction" inputmode="decimal" size="8" maxlength="7" value="'+esc(q.prediction)+'"></label>';
+    }else{
+      html+=strokes.map(function(st,c){return '<label class="lane">'+(c+1)+'. '+st+'<select id="leg'+c+'"><option value="-1">Choose swimmer</option>'+names.map(function(n,r){return '<option value="'+r+'"'+(q.line[c]===r?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label>';}).join('');
+    }
+    return html+note(item)+'<div class="actions">'+(item.solved?button(s.i===1?'Finish meet':'Next meet','next','','primary'):button(phase?'Check prediction':'Race lineup','check','','primary')+button('Hint','hint'))+'</div>';
+  }
+  function act(s,a){
+    var q=s.items[s.i],phase=q.plan.solved,it=phase?q.sum:q.plan;
+    if(a==='next'&&q.sum.solved){
+      if(s.i===1){
+        var rows=[];s.items.forEach(function(x,i){rows.push(record('Meet '+(i+1)+' · Lineup',x.plan),record('Meet '+(i+1)+' · Predicted seconds',x.sum));});finish(rows);return;
+      }s.i++;
+    }else if(!it.solved){
+      if(a==='hint')it.hint=true;
+      if(a==='check'&&!phase){
+        if(q.line.indexOf(-1)!==-1)it.feedback='Choose a swimmer for each leg.';
+        else if(q.line.some(function(n,k){return q.line.indexOf(n)!==k;}))it.feedback='One swimmer has two legs. Give each swimmer one stroke.';
+        else{
+          var t=total(q.mat,q.line),ok=t<=q.target;
+          score(it,ok,q.line.map(function(r){return names[r];}).join(' / '));
+          it.feedback=ok?'Lineup accepted.':'This lineup finished in '+time(t)+' s, '+time(t-q.target)+' s above target. Try switching two swimmers.';
+        }
+      }else if(a==='check'){
+        var str=q.prediction.trim();
+        if(!/^\d{1,3}(\.\d{1,2})?$/.test(str))it.feedback='Enter seconds, for example 145.25.';
+        else {var expected=total(q.mat,q.line),correct=Math.round(Number(str)*100)===expected;score(it,correct,str);
+          it.feedback=correct?'Official time: '+time(expected)+' seconds. Your prediction matches.':'Check the hundredths in your sum. The four splits are marked above.';}
+      }
+    }persist();draw();
+  }
+  register({id:'relay',title:'Medley Relay',subject:'Logic & math',level:'Grades 5–7',art:'pool',description:'Coach four swimmers. Pick their strokes and predict the finish to the hundredth.',modes:['Club meet','Fastest lineup'],start:function(m){return {items:make(m),i:0};},
+    progress:function(s){return 'Meet '+(s.i+1)+' of 2';},hint:hint,render:render,act:act,input:function(s,id,value){var q=s.items[s.i];if(/^leg[0-3]$/.test(id)){q.line[Number(id.slice(3))]=Number(value);q.plan.feedback='';persist();draw();}if(id==='prediction'){q.prediction=value;persist();}}});
+})();
+
+(function(){
+  // Each prompt names a spelling pattern, supplies meaningful context, and invites a new sentence.
+  var starter=[
+    ['ship','sh','A big boat that sails on the sea.','The captain steers the ___.','sh makes one sound, as in shop.','Where does your ship go?','My ship sails …'],
+    ['chick','ch','A baby chicken.','A yellow ___ peeks out of the egg.','Start with ch. End the short vowel word with ck.','What does the chick do next?','The little chick …'],
+    ['train','ai','It runs on rails and pulls cars.','We rode a ___ to the city.','The long a sound in the middle is spelled ai.','Describe something you see from the train.','From the train I see …'],
+    ['brush','sh','Use this to smooth your hair.','I ran a ___ through my hair.','The final sound uses sh.','Where did you leave your brush?','I put my brush …'],
+    ['float','oa','To stay on top of water.','The leaf can ___ on the pond.','The long o sound is spelled oa.','What else can float? Tell where.','I saw a …'],
+    ['snail','ai','A slow animal that carries a shell.','A ___ crawled up the stem.','The long a sound uses ai in the middle.','Where is your snail hiding?','My snail hides …'],
+    ['night','igh','The part of the day when it is dark.','Stars shine at ___.','Three letters, igh, spell the long i sound.','Describe a sound you hear at night.','At night I hear …'],
+    ['track','ck','A path for a race.','The runners lined up on the ___.','Use ck after the short a sound.','Who is running on your track?','On the track …']
+  ];
+  var older=[
+    ['predict','pre','To say what you think will happen.','Use the clues to ___ the ending.','The prefix pre- means before.','Predict an outcome and give one reason.','I predict … because …'],
+    ['evidence','ence','Information that supports a claim.','The scientist collected ___ for her explanation.','After evid-, the ending is ence.','Describe evidence that a storm passed through.','One piece of evidence is …'],
+    ['contrast','con','To describe how things differ.','We can ___ the two narrators.','Start with con- and end with -trast.','Contrast two places using a specific detail.','I can contrast …'],
+    ['revise','re','To change a draft to improve it.','Writers ___ a confusing ending.','The prefix re- means again. The ending is -vise.','Explain why you would revise a story ending.','I would revise … because …'],
+    ['sequence','qu','The order in which things happen.','Put the events in the correct ___.','The middle has qu. The word ends in -ence.','Explain why the sequence of two steps matters.','The sequence matters because …'],
+    ['conclude','clude','To reach a judgment from information.','After checking the clues, we ___ the door was open.','The last syllable is -clude.','Make a claim using a clue that supports it.','I conclude … because …']
+  ];
+  function deck(mode){return mode==='Word patterns · Grades 2–3'?starter:older;}
+  function make(mode){
+    return shuffled(deck(mode)).slice(0,3).map(function(w){
+      var chars=w[0].split('');chars.push(pick(['z','j','v']));
+      return {w:w,letters:shuffled(chars),answer:'',text:'',paper:false,inkMode:false,strokes:[],stage:'spell',spell:oneItem(),checks:[false,false,false],message:''};
+    });
+  }
+  function hint(s){return s.items[s.i].w[4];}
+  function render(s){
+    var q=s.items[s.i],w=q.w;
+    if(q.stage==='spell'){
+      return '<h2>Find the missing word</h2><p class="lead">'+esc(w[3])+'</p><p>'+esc(w[2])+' <b>'+w[0].length+' letters.</b></p><label class="field">Spell the word <input id="spelling" maxlength="20" size="12" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(q.answer)+'"></label><div class="tiles">'+q.letters.map(function(l){return button(l,'letter',l);}).join('')+button('⌫','erase')+'</div>'+note(q.spell)+'<div class="actions">'+button('Check spelling','check','','primary')+button('Pattern hint','hint')+'</div>';
+    }
+    var revision=q.stage==='revise';
+    var html='<p class="eyebrow">'+esc(w[0])+' · '+esc(w[1])+' pattern</p><h2>'+(revision?'Edit your sentence':'Write the next line')+'</h2><p class="lead">'+esc(w[5])+'</p><p>Use <b>'+esc(w[0])+'</b> in a sentence of your own.</p>';
+    if(!revision){
+      html+='<p class="small">A possible beginning: '+esc(w[6])+'</p><div class="pills">'+button('Type here','type','',!q.paper&&!q.inkMode?'chosen':'')+button('Handwrite here','ink','',q.inkMode?'chosen':'')+button('Write on paper','paper','',q.paper?'chosen':'')+'</div>';
+    }
+    if(q.paper)html+='<p class="box">Write your sentence in a notebook. Keep it beside you for the edit.</p>';
+    else if(q.inkMode)html+='<p>Write with a pen or finger in the box.</p><canvas id="ink" class="ink" aria-label="Sentence handwriting pad"></canvas>'+button('Undo stroke','undoink');
+    else html+='<label class="field">Your sentence<textarea class="ruled" rows="3" id="draft" maxlength="600">'+esc(q.text)+'</textarea></label>';
+    if(revision){
+      html+='<p>Read it aloud. Make any changes, then check each part.</p>'+['My sentence uses “'+w[0]+'” and makes sense.','I checked my capital letter and ending mark.','I included a detail that answers the prompt.'].map(function(c,i){return '<label style="display:block"><input style="min-height:0;width:22px;height:22px;vertical-align:middle" type="checkbox" id="tick'+i+'"'+(q.checks[i]?' checked':'')+'> '+esc(c)+'</label>';}).join('');
+    }
+    return html+(q.message?'<p class="feedback" role="status">'+esc(q.message)+'</p>':'')+'<div class="actions">'+button(revision?(s.i===2?'Finish issue':'File story & continue'):'Review my sentence',revision?'file':'revise','','primary')+'</div>';
+  }
+  function validDraft(q){
+    if(q.paper)return true;
+    if(q.inkMode){if(q.strokes.length)return true;q.message='Write in the box first, or choose another writing method.';return false;}
+    if(q.text.trim().split(/\s+/).length<3){q.message='Write at least three words to make a sentence.';return false;}
+    var words=q.text.toLowerCase().match(/[a-z]+/g)||[];
+    if(words.indexOf(q.w[0])<0){q.message='Include the word “'+q.w[0]+'” in your sentence.';return false;}
+    return true;
+  }
+  function act(s,a,v){
+    var q=s.items[s.i];q.message='';
+    if(q.stage==='spell'){
+      if(a==='letter'&&q.answer.length<20)q.answer+=v;
+      if(a==='erase')q.answer=q.answer.slice(0,-1);
+      if(a==='hint')q.spell.hint=true;
+      if(a==='check'){
+        var word=q.answer.trim().toLowerCase();
+        if(!word)q.spell.feedback='Tap letters or type your spelling first.';
+        else{var ok=word===q.w[0];score(q.spell,ok,q.answer);
+          if(ok)q.stage='write';else q.spell.feedback='Read the clue again. Check the beginning, middle and ending sounds, then try again.';}
+      }
+    }else if(['paper','type','ink'].indexOf(a)>=0){q.paper=a==='paper';q.inkMode=a==='ink';}
+    else if(a==='undoink')q.strokes.pop();
+    else if(a==='revise'&&validDraft(q))q.stage='revise';
+    else if(a==='file'&&q.stage==='revise'&&validDraft(q)){
+      if(q.checks.indexOf(false)>=0)q.message='Check each editing step after you review it.';
+      else if(s.i===2){finish(s.items.map(function(x){return record(x.w[0],x.spell,{writing:x.paper?'Written on paper':x.inkMode?'Handwritten sentence':x.text,ink:x.inkMode?x.strokes:undefined,review:'Awaiting adult review'});}));return;}
+      else s.i++;
+    }persist();draw();
+  }
+  register({id:'wordshop',title:'Word Press',subject:'ELA',level:'Grades 2–7',art:'press',description:'Solve a spelling clue, write a line of your own, and edit it for the next issue.',modes:['Word patterns · Grades 2–3','Writer’s vocabulary · Grades 5–7'],start:function(m){return {items:make(m),i:0};},
+    progress:function(s){return 'Story '+(s.i+1)+' of 3';},hint:hint,render:render,act:act,mounted:function(s){var canvas=document.getElementById('ink');if(canvas)mountInk(canvas,s.items[s.i].strokes,persist);},input:function(s,id,value,el){var q=s.items[s.i];if(id==='spelling')q.answer=value;if(id==='draft')q.text=value;if(/^tick[0-2]$/.test(id))q.checks[Number(id.slice(4))]=el.checked;persist();}});
+})();
+
+function go(view) {
+  if(location.hash==='#'+view)draw();else location.hash=view;
+}
+function profileMenu(){
+  return '<div class="profile"><label for="profile">Player</label><select id="profile">'+profiles.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===player?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select>'+button('Add player','add')+'</div>';
+}
+function home(){
+  game=null;session=null;
+  var cards=Object.keys(games).map(function(id){
+    var g=games[id],active=load(player+'.'+id,null);
+    return '<article class="card">'+svgArt(g.art)+'<div class="cardmain"><span class="tag">'+esc(g.subject)+' · '+esc(g.level)+'</span><h2>'+esc(g.title)+'</h2><p>'+esc(g.description)+'</p>'+button(active&&!active.done?'Resume game':'Open game','open',id,'primary')+'</div></article>';
+  }).join('');
+  return '<section class="intro"><h1>The study arcade</h1><p>Choose a game and take a turn at your own pace.</p></section><div class="bar"><h3>Game shelf</h3>'+profileMenu()+'</div><section class="cards" aria-label="Games">'+cards+'</section>';
+}
+function setup(){
+  return '<div class="play"><div class="bar">'+button('‹ Game shelf','home')+'</div><section class="card">'+svgArt(game.art)+'<div class="cardmain"><p class="tag">'+esc(game.subject)+' · '+esc(game.level)+'</p><h1>'+esc(game.title)+'</h1><p>'+esc(game.description)+'</p><label class="field">Practice level <select id="level">'+options(game.modes,game.modes[0])+'</select></label>'+button('Start game','start','','primary')+'</div></section></div>';
+}
+function detailsList(rows,sessionId){
+  return rows.map(function(d,i){
+    var first=d.first;
+    var outcome=first&&first.correct?(first.hint?'First try with hint':'First try independently'):'Solved after practice';
+    var text='<div class="review-detail"><b>'+esc(d.label)+'</b><p>'+outcome+(first?' · First answer: '+esc(first.answer):'')+' · '+d.tries+' '+(d.tries===1?'try':'tries')+(d.hint?' · Hint used':'')+'</p>';
+    if(d.writing)text+='<p class="box">'+esc(d.writing)+'</p>'+(d.ink?inkPicture(d.ink):'')+'<p>Writing · '+esc(d.review)+'</p>'+(d.review==='Awaiting adult review'&&sessionId?button('Mark writing reviewed','review',sessionId+'~'+i):'');
+    return text+'</div>';
+  }).join('');
+}
+function journal(){
+  game=null;session=null;var rows=historyRows();
+  return '<section class="intro"><h1>Study journal</h1><p>Review first answers, hints and writing from completed games.</p></section><div class="bar">'+button('‹ Game shelf','home')+profileMenu()+'</div>'+
+    (rows.length?rows.map(function(r){
+      var g=games[r.game];
+      return '<details class="entry"><summary>'+esc(g?g.title:r.game)+' · '+esc(new Date(r.when).toLocaleDateString())+'</summary><p>'+esc(r.mode)+'</p>'+detailsList(r.details,r.id)+'</details>';
+    }).join(''):'<div class="panel">Play a round to add the first entry for '+esc(playerName())+'.</div>');
+}
+function draw(){
+  var view=location.hash.slice(1)||'home',html='';
+  if(view==='journal')html=journal();
+  else if(view==='player'){
+    html='<div class="play"><div class="bar">'+button('‹ Game shelf','home')+'</div><section class="panel"><h2>Add a player</h2><p>Choose a nickname for this device.</p><label class="field">Nickname <input id="nickname" maxlength="24" autocomplete="off"></label>'+button('Save player','saveplayer','','primary')+'<p id="name-error" role="status"></p></section></div>';
+  }else if(Object.prototype.hasOwnProperty.call(games,view)){
+    game=games[view];session=load(slot(),null);
+    if(!session)html=setup();
+    else if(session.done){
+      var saved=historyRows().filter(function(r){return r.id===session.id;})[0];
+      html='<div class="play"><div class="bar">'+button('‹ Game shelf','home')+'</div><section class="panel"><p class="eyebrow">'+esc(game.title)+'</p><h1>Round complete</h1><p>Saved to '+esc(playerName())+'’s journal.</p>'+(saved?detailsList(saved.details):'')+'<div class="actions">'+button('Play again','again','','primary')+button('Study journal','journal')+'</div></section></div>';
+    }else html='<div class="play"><div class="bar">'+button('‹ Game shelf','home')+'<span class="progress">'+esc(game.title)+' · '+esc(game.progress(session))+'</span></div><section class="panel">'+game.render(session)+'</section></div>';
+  }else html=home();
+  document.title=(game?game.title:view==='journal'?'Study journal':'Game shelf')+' | Pocket Study Club';
+  app.innerHTML=html;
+  if(game&&session&&!session.done&&game.mounted)game.mounted(session);
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-do]');if(!b)return;
+  var a=b.getAttribute('data-do'),v=b.getAttribute('data-value');
+  if(a==='home'||a==='journal'){go(a);return;}
+  if(a==='open'){go(v);return;}
+  if(a==='add'){go('player');return;}
+  if(a==='saveplayer'){
+    var name=document.getElementById('nickname').value.trim();
+    if(!name){document.getElementById('name-error').textContent='Enter a nickname.';return;}
+    var match=profiles.filter(function(p){return p.name.toLowerCase()===name.toLowerCase();})[0];
+    if(match)player=match.id;
+    else{player='p'+Date.now().toString(36);profiles.push({id:player,name:name});save('profiles',profiles);}
+    save('player',player);go('home');return;
+  }
+  if(a==='review'){
+    var bits=v.split('~'),rows=historyRows(),row=rows.filter(function(r){return r.id===bits[0];})[0];
+    if(row&&row.details[Number(bits[1])]){row.details[Number(bits[1])].review='Reviewed with an adult';save(player+'.history',rows);b.previousElementSibling.textContent='Writing · Reviewed with an adult';b.remove();}
+    return;
+  }
+  if(a==='again'){session=null;persist();draw();return;}
+  if(a==='start'&&game&&!session){
+    var mode=document.getElementById('level').value;
+    session=Object.assign(game.start(mode),{mode:mode,id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),done:false});persist();draw();return;
+  }
+  if(game&&session&&!session.done)game.act(session,a,v);
+});
+function change(e){
+  var t=e.target;if(!t.id)return;
+  if(t.id==='profile'&&e.type==='change'){player=t.value;save('player',player);draw();return;}
+  if((t.tagName==='SELECT'||t.type==='checkbox')!==(e.type==='change'))return;
+  if(game&&session&&!session.done&&game.input)game.input(session,t.id,t.value,t);
+}
+app.addEventListener('input',change);app.addEventListener('change',change);
+document.getElementById('journal').onclick=function(){go('journal');};
+window.addEventListener('hashchange',function(){draw();window.scrollTo(0,0);});
+draw();
+(function(){
+  var el=document.getElementById('offline');
+  if(location.protocol==='file:'){el.textContent='Offline edition · All games included';return;}
+  el.textContent='Play offline while this page stays open.';
+  if('serviceWorker' in navigator&&window.isSecureContext){
+    navigator.serviceWorker.register('./sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){el.textContent='Offline ready · Bookmark this page';}).catch(function(){el.textContent='Keep this page open for offline play.';});
+  }
+})();
+</script></body></html>
